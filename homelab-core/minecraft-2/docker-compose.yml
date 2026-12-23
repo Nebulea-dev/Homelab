@@ -8,8 +8,8 @@ services:
     environment:
       EULA: "TRUE"
       TYPE: 'MODRINTH'
-      MODRINTH_MODPACK: '/mrpack/CreateAero_1.0.3.mrpack'
-      MEMORY: "8G"
+      MODRINTH_MODPACK: '/mrpack/LaForet_Vraiment_cette_fois.mrpack'
+      MEMORY: "12G"
     volumes:
       - ./data:/data
       - ./mrpack:/mrpack

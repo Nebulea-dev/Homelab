@@ -1,4 +1,8 @@
-*
+# Caddy runtime state can contain certificates and private keys.
+/caddy/
+/config/
+/data/
 
-!.gitignore
-!conf/Caddyfile
+# Keep the sample available and local Caddy configuration private.
+/conf/*
+!/conf/Caddyfile.example

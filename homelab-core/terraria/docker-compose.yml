@@ -2,12 +2,7 @@ services:
   terraria:
     container_name: terraria
     image: jacobsmile/tmodloader1.4:latest
-    entrypoint: >
-      /bin/sh -c "
-      apt-get update &&
-      apt-get install -y libicu-dev &&
-      /terraria-server/entrypoint.sh
-      "
+    entrypoint: /terraria-server/workaround_start.sh
     environment:
       TMOD_ENABLEDMODS: >
         2669644269,
@@ -27,6 +22,7 @@ services:
       TMOD_WORLDSEED: briartomato
     volumes:
       - ./data:/data
+      - ./workaround_start.sh:/terraria-server/workaround_start.sh
     ports:
       - 7777:7777
     restart: unless-stopped

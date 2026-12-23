@@ -1,13 +1,38 @@
 services:
   dozzle:
-    image: amir20/dozzle:latest
-    ports:
-      - "8080:8080"
+    image: amir20/dozzle@sha256:74600d62dd73a72a5d36fbd0c98af649203df921d74310b7ed383ef63392358e
     container_name: dozzle
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
       - ./:/data
     environment:
-      - DOZZLE_ENABLE_ACTIONS=true
+      DOZZLE_REMOTE_HOST: tcp://socket-proxy:2375
+      DOZZLE_ENABLE_ACTIONS: "false"
+      DOZZLE_ENABLE_SHELL: "false"
+    depends_on:
+      - socket-proxy
     networks:
       - homelab-net
+      - docker-monitoring
+
+  socket-proxy:
+    container_name: socket-proxy
+    image: lscr.io/linuxserver/socket-proxy@sha256:3089d0e7650e5dc15c1188c4a76424c6b940a99d3023cc1454c975d329e7cccd
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /run
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      CONTAINERS: "1"
+      INFO: "1"
+      EVENTS: "1"
+      ALLOW_LOGS: "1"
+      IMAGES: "1"
+      POST: "0"
+    networks:
+      - docker-monitoring
+
+networks:
+  docker-monitoring:
+    internal: true

@@ -1,6 +1,26 @@
 services:
   wud:
     container_name: wud
-    image: getwud/wud:latest
+    image: getwud/wud@sha256:5a45a94c2c3e9c26e052c62bbc5bef9f945e3f7826dc446b5c71586a1238ed40
+    restart: unless-stopped
+    environment:
+      WUD_WATCHER_LOCAL_HOST: socket-proxy
+      WUD_WATCHER_LOCAL_PORT: "2375"
+      WUD_AUTH_ADMIN_USER: admin
+      WUD_AUTH_ADMIN_PASSWORD__FILE: /run/secrets/wud-admin-password
+    secrets:
+      - wud-admin-password
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - wud-store:/store
+    depends_on:
+      - socket-proxy
+    networks:
+      - homelab-net
+      - docker-monitoring
+
+secrets:
+  wud-admin-password:
+    file: ./admin-password
+
+volumes:
+  wud-store:

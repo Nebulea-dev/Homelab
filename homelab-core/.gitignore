@@ -1,1 +1,15 @@
 cs2-server/data
+
+# Persistent server data and backups
+/borg/bord-data/
+/borg/borg-config/
+/borg/borg-data/
+/borg/borg-repo/
+/borg/data/
+/core-keeper/data/
+/core-keeper/server/
+/flame/data/
+/minecraft/data_*/
+/minecraft-2/data-create-aero/
+/minecraft-2/data_*/
+/palworld/data/

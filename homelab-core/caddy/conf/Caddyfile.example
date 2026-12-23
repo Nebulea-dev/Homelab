@@ -1,0 +1,12 @@
+# Copy to Caddyfile and edit the site addresses and routes for your host.
+http://localhost {
+	handle /services.json {
+		root * /srv/launchpad-inventory
+		file_server
+	}
+
+	handle {
+		root * /srv/launchpad
+		file_server
+	}
+}

@@ -1,0 +1,4 @@
+/wg-server-config/wg_confs/
+/wg-server-config/peer_*/
+/wg-server-config/server/
+/wg-server-config/.donoteditthisfile

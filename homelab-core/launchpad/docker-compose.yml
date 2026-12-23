@@ -1,0 +1,22 @@
+services:
+  launchpad-routes:
+    container_name: launchpad-routes
+    image: node:26-alpine3.25@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
+    user: "0:0"
+    command: ["node", "/app/export-routes.mjs"]
+    restart: unless-stopped
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./export-routes.mjs:/app/export-routes.mjs:ro
+      - ../caddy/caddy/config/caddy:/caddy:ro
+      - launchpad-inventory:/inventory
+
+volumes:
+  launchpad-inventory:

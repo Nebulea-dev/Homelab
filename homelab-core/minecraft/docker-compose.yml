@@ -8,7 +8,9 @@ services:
     environment:
       EULA: "TRUE"
       TYPE: 'MODRINTH'
-      MODRINTH_MODPACK: 'cobbleverse'
+      MODRINTH_MODPACK: 'vanilla-reinvented'
+      #CF_PAGE_URL: 'https://www.curseforge.com/minecraft/modpacks/enigmatica2expertskyblock'
+      #CF_API_KEY: ${MINECRAFT_CURSEFORGE_API_KEY:-}
       MEMORY: "16G"
     volumes:
       - ./data:/data

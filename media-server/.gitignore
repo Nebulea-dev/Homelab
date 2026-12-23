@@ -1,0 +1,22 @@
+# Bind-mounted application state, media and VPN configuration
+/caddy/
+/jellyfin/
+/jellyfin_data/
+/jellyseerr/
+/prowlarr/
+/qbittorrent/
+/radarr/
+/sonarr/
+/wg-config/
+
+/router/caddy/
+/router/dozzle/
+/router/jellyfin/
+/router/jellyfin_data/
+/router/jellyseerr/
+/router/prowlarr/
+/router/qb-config/
+/router/radarr/
+/router/sonarr/
+/router/transmission/
+/router/wg-config/

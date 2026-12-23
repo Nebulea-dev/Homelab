@@ -1,0 +1,59 @@
+:root {
+  color-scheme: dark;
+  --page: #181622;
+  --surface: #222030;
+  --text: #f4f1fb;
+  --muted: #c2b9d2;
+  --line: #38334a;
+  --accent: #ceb6ff;
+  --highlight: #342749;
+  --hover: #42325a;
+  font-family: system-ui, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrapper { width: min(100% - 2rem, 64rem); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: .65rem; min-height: 3.5rem; color: var(--muted); font: 600 .85rem ui-monospace, monospace; }
+.brand-mark, .badge { display: grid; place-items: center; border-radius: .6rem; color: var(--accent); background: var(--highlight); }
+.brand-mark { width: 1.75rem; height: 1.6rem; }
+.content { padding-block: clamp(1.75rem, 5vw, 3.25rem); }
+h1 { margin: 0 0 1.5rem; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.045em; line-height: 1.1; }
+h2 { margin: 1.65rem 0 .65rem; color: var(--muted); font-size: .95rem; }
+#status { color: var(--muted); }
+.tile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+.favorites .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tile {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-width: 0;
+  min-height: 4.2rem;
+  padding: .7rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+.favorites .tile { min-height: 5.5rem; background: var(--highlight); }
+.tile:hover { background: var(--hover); }
+.tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.badge { flex: none; width: 2.2rem; height: 2.15rem; font: 700 .7rem ui-monospace, monospace; }
+.favorites .badge { background: var(--surface); }
+.tile-text { min-width: 0; overflow-wrap: anywhere; }
+.name, .description { display: block; }
+.name { font-weight: 650; }
+.description { margin-top: .14rem; font-size: .8rem; color: var(--muted); }
+.arrow { margin-left: auto; color: var(--accent); }
+
+@media (max-width: 670px) {
+  .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 390px) {
+  .tile-grid, .favorites .tile-grid { grid-template-columns: 1fr; }
+}

@@ -1,13 +1,14 @@
 {
   "settings": {
     "search": true,
-    "menuWidth": 18.76736,
+    "menuWidth": 33.558098,
     "smallerScrollbars": false,
     "showTimestamp": true,
     "showStd": false,
     "showAllContainers": false,
     "softWrap": true,
     "collapseNav": false,
+    "collapseCloudRail": false,
     "automaticRedirect": "delayed",
     "size": "medium",
     "compact": false,
@@ -15,8 +16,17 @@
     "hourStyle": "auto",
     "dateLocale": "auto",
     "locale": "",
-    "groupContainers": "at-least-2"
+    "groupContainers": "at-least-2",
+    "highlightErrors": true,
+    "showAppIcons": true,
+    "showImageUpdateAlert": false,
+    "terminalFontSize": 13,
+    "hiddenColumns": [
+      "uptime",
+      "diskio"
+    ],
+    "movingAverage": true
   },
-  "pinned": null,
-  "collapsedGroups": null
+  "pinned": [],
+  "collapsedGroups": []
 }

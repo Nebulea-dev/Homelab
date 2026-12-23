@@ -5,10 +5,13 @@ services:
     command: server --buildDrafts --bind 0.0.0.0
     user: "1000:100"
     volumes:
-      - /project/themes
+      - hugodocs_themes:/project/themes
       - ./hugodocs:/project
     ports:
       - 1313:1313
     restart: unless-stopped
     networks:
       - homelab-net
+
+volumes:
+  hugodocs_themes:

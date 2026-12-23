@@ -1,0 +1,37 @@
+services:
+   palworld:
+      image: thijsvanloef/palworld-server-docker:latest
+      restart: unless-stopped
+      container_name: palworld-server
+      stop_grace_period: 30s # Set to however long you are willing to wait for the container to gracefully stop
+      ports:
+        - 8211:8211/udp
+        - 27015:27015/udp
+        - 8212:8212/tcp  # REST API enabled port, enabled by default. DO NOT PORT FORWARD THIS.
+      environment:
+         PUID: "${ENV_PUID:-1000}"
+         PGID: "${ENV_PGID:-1000}"
+         PORT: 8211 # Optional but recommended
+         PLAYERS: 4 # Optional but recommended
+         SERVER_PASSWORD: "${PALWORLD_SERVER_PASSWORD:-}"
+         ENABLE_PERF_THREADING_ARGS: true
+         MULTITHREADING: true
+         REST_API_ENABLED: false
+         TZ: "${TIMEZONE:-Etc/UTC}"
+         ADMIN_PASSWORD: "${PALWORLD_ADMIN_PASSWORD:?Set PALWORLD_ADMIN_PASSWORD in .env}"
+         COMMUNITY: false  # Enable this if you want your server to show up in the community servers tab, USE WITH SERVER_PASSWORD!
+         SERVER_NAME: "${PALWORLD_SERVER_NAME:-Palworld Server}"
+         SERVER_DESCRIPTION: "Neeko supremacy >>>>>>"
+         CROSSPLAY_PLATFORMS: "(Steam)"
+         BACKUP_ENABLED: true
+         AUTO_UPDATE_ENABLED: true
+         AUTO_UPDATE_WARN_MINUTES: 30
+         EXP_RATE: 0.5
+         PAL_SPAWN_NUM_RATE: 1.5
+         ENABLE_NON_LOGIN_PENALTY: false
+         BASE_CAMP_WORKER_MAX_NUM: 500
+         PAL_EGG_DEFAULT_HATCHING_TIME: 0.002
+      volumes:
+         - ./data:/palworld/
+      networks:
+         - homelab-net
