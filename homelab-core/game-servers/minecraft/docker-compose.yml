@@ -1,6 +1,8 @@
 services:
   minecraft:
     container_name: minecraft
+    labels:
+      dev.dozzle.icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzE4M2UzMCIvPjxwYXRoIGZpbGw9IiM3M2QwNTUiIGQ9Ik02IDdoMjB2MjBINnoiLz48cGF0aCBmaWxsPSIjMTgzZTMwIiBkPSJNMTAgMTFoNHY0aC00em04IDBoNHY0aC00em0tNCA0aDR2M2gydjVoLTN2LTNoLTJ2M2gtM3YtNWgyeiIvPjwvc3ZnPg==
     image: itzg/minecraft-server:java21
     ports:
       - 25565:25565

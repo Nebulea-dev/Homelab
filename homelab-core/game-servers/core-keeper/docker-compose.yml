@@ -1,0 +1,16 @@
+services:
+  core-keeper:
+    container_name: core-keeper
+    labels:
+      dev.dozzle.icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzQyMmE1OCIvPjxwYXRoIGZpbGw9IiNkYWFmZmYiIGQ9Im0xNiA0IDggOC0yIDExLTYgNS02LTUtMi0xMXoiLz48cGF0aCBmaWxsPSIjOTg1YmQyIiBkPSJtMTYgNCAzIDEwLTMgMTQtNi01LTItMTF6Ii8+PHBhdGggZmlsbD0iI2YyZTJmZiIgZD0ibTE2IDcgNCA3LTQgNS00LTV6Ii8+PC9zdmc+
+    image: escaping/core-keeper-dedicated:latest
+    environment:
+      MAX_PLAYERS: 3
+      PASSWORD: "${CORE_KEEPER_PASSWORD:?Set CORE_KEEPER_PASSWORD in .env}"
+      GAME_ID: 56MzjqpatHvkHWZ
+    volumes:
+      - ./data:/home/steam/core-keeper-data
+      - ./server:/home/steam/core-keeper-dedicated
+    restart: unless-stopped
+    networks:
+      - homelab-net

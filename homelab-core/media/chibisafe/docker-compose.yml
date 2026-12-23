@@ -1,6 +1,8 @@
 services:
   chibisafe:
     image: chibisafe/chibisafe@sha256:6a970d9d88647171e212e355bf3efd16909cbb31db133ef111684c2b1a0259a3
+    labels:
+      dev.dozzle.icon: &chibisafe_icon data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzQ0MzA1ZiIvPjxwYXRoIGZpbGw9IiNlZGM4ZmIiIGQ9Ik03IDEwaDdsMiAzaDl2MTJIN3oiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM0NDMwNWYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTYgMjJ2LTZtLTMgMyAzLTMgMyAzIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI4IiByPSIyIiBmaWxsPSIjZmZjYjg1Ii8+PC9zdmc+
     container_name: chibisafe
     environment:
       - BASE_API_URL=http://chibisafe_server:8000
@@ -12,6 +14,8 @@ services:
 
   chibisafe_server:
     image: chibisafe/chibisafe-server@sha256:db8a632617e0c2e668f8302dac1dcebf2a169d1347b126ddf0ceb3ce03f69f32
+    labels:
+      dev.dozzle.icon: *chibisafe_icon
     container_name: chibisafe-server
     volumes:
       - ./database:/app/database:rw

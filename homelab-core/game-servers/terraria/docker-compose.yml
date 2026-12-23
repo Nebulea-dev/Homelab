@@ -1,6 +1,8 @@
 services:
   terraria:
     container_name: terraria
+    labels:
+      dev.dozzle.icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFkNDkzNSIvPjxwYXRoIGZpbGw9IiNkMWExNzQiIGQ9Ik0xNCAxN2g0djloLTR6Ii8+PHBhdGggZmlsbD0iI2E3ZTM2ZSIgZD0iTTkgOGg1VjVoNXY0aDR2NGgzdjZINnYtNmgzeiIvPjxwYXRoIHN0cm9rZT0iI2Q3ZWNhMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik03IDI2aDE4Ii8+PC9zdmc+
     image: jacobsmile/tmodloader1.4:latest
     entrypoint: /terraria-server/workaround_start.sh
     environment:
@@ -21,7 +23,7 @@ services:
       TMOD_MOTD: 'Neeko my beloved !!!!!!!!!!!!!!!'
       TMOD_WORLDSEED: briartomato
     volumes:
-      - ./data:/data
+      - "${TERRARIA_DATA_LOCATION:-./data}:/data"
       - ./workaround_start.sh:/terraria-server/workaround_start.sh
     ports:
       - 7777:7777

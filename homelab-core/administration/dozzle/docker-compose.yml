@@ -16,6 +16,8 @@ services:
 
   socket-proxy:
     container_name: socket-proxy
+    labels:
+      dev.dozzle.icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzEyNDA1NCIvPjxwYXRoIGZpbGw9IiNhNWYzZmMiIGQ9Ik0xNiA0IDI2IDh2OGMwIDUtNCA5LTEwIDEyLTYtMy0xMC03LTEwLTEyVjh6Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTI0MDU0IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEyIDE1aDhtLTMtMyAzIDMtMyAzIi8+PC9zdmc+
     image: lscr.io/linuxserver/socket-proxy@sha256:3089d0e7650e5dc15c1188c4a76424c6b940a99d3023cc1454c975d329e7cccd
     restart: unless-stopped
     read_only: true

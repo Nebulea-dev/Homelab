@@ -4,3 +4,6 @@ homelab.nix
 .env-*
 !.env.example
 /result
+
+# Archived Caddy configuration may contain local credentials.
+Caddy_Original

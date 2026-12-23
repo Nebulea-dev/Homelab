@@ -1,6 +1,8 @@
 services:
   caddy:
     image: ghcr.io/authcrunch/authcrunch@sha256:0a2a3f9c90ab37bfec40bd87c82ffc797fdd64da9c103fe69f9c3043618a517c
+    labels:
+      dev.dozzle.icon: caddy
     container_name: caddy
     ports:
       - "80:80"
@@ -11,7 +13,7 @@ services:
       - ./caddy/data:/data
       - ./caddy/config:/config
       - ./conf:/etc/caddy
-      - ../chibisafe/uploads:/app/uploads:ro
+      - ../../media/chibisafe/uploads:/app/uploads:ro
       - ../launchpad/public:/srv/launchpad:ro
       - launchpad-inventory:/srv/launchpad-inventory:ro
     networks:

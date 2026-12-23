@@ -1,6 +1,8 @@
 services:
   launchpad-routes:
     container_name: launchpad-routes
+    labels:
+      dev.dozzle.icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzI4MzI1YSIvPjxwYXRoIGZpbGw9IiNjOWMyZmYiIGQ9Ik0xMyAxNmMxLTYgNi0xMSAxNC0xMSAwIDgtNSAxMy0xMSAxNGwtMyA0LTQtNHoiLz48Y2lyY2xlIGN4PSIyMSIgY3k9IjExIiByPSIyIiBmaWxsPSIjMjgzMjVhIi8+PHBhdGggZD0ibTEwIDIyLTQgNG01LTEtMiAzIiBzdHJva2U9IiNmZGE0YWYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+
     image: node:26-alpine3.25@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
     user: "0:0"
     command: ["node", "/app/export-routes.mjs"]

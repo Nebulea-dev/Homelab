@@ -1,0 +1,19 @@
+services:
+  hugodocs:
+    container_name: hugodocs
+    labels:
+      dev.dozzle.icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzYyMzI0ZCIvPjxwYXRoIGZpbGw9IiNmZWNiZTUiIGQ9Ik01IDhoNmMzIDAgNSAyIDUgMyAwLTEgMi0zIDUtM2g2djE1aC02Yy0zIDAtNSAxLTUgMyAwLTItMi0zLTUtM0g1eiIvPjxwYXRoIHN0cm9rZT0iIzYyMzI0ZCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0xNiAxMnY5bS03LThoM204IDBoM20tMTQgNGgzbTggMGgzIi8+PC9zdmc+
+    build: .
+    command: server --buildDrafts --bind 0.0.0.0
+    user: "1000:100"
+    volumes:
+      - hugodocs_themes:/project/themes
+      - ./hugodocs:/project
+    ports:
+      - 1313:1313
+    restart: unless-stopped
+    networks:
+      - homelab-net
+
+volumes:
+  hugodocs_themes:

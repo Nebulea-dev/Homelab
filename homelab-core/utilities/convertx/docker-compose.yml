@@ -1,0 +1,13 @@
+services:
+  convertx:
+    image: ghcr.io/c4illin/convertx@sha256:6259e0c1e063120b1ddbc6937372a83be58182b2c9dc82264f58e100907b3e51
+    labels:
+      dev.dozzle.icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFjM2U1NSIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg2ZTRlZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik03IDExaDE3bS00LTQgNCA0LTQgNE0yNSAyMUg4bTQtNC00IDQgNCA0Ii8+PC9zdmc+
+    container_name: convertx
+    environment:
+      - ALLOW_UNAUTHENTICATED=true
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    networks:
+      - homelab-net

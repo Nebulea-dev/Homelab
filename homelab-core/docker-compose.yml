@@ -1,23 +1,34 @@
 name: homelab
 
 include:
-  - "dozzle/docker-compose.yml" # 8080
-  - "stirlingpdf/docker-compose.yml" # 8082
-  - "chibisafe/docker-compose.yml" # 8000
-  - "caddy/docker-compose.yml" # 80 & 443
-  - "launchpad/docker-compose.yml"
-  - "website/docker-compose.yml" # 3000
-  - "immich/docker-compose.yml" # 2283
-  #- "wireguard-client/docker-compose.yml" # 8081
-  - "metube/docker-compose.yml" # 8081
-  - "it-tools/docker-compose.yml" # 80
-  - "hugodocs/docker-compose.yml"
-  - "convertx/docker-compose.yml"
-  #- "wireguard-server/docker-compose.yml"
-  - "terraria/docker-compose.yml"
-  - "minecraft/docker-compose.yml"
-  - "minecraft-2/docker-compose.yml"
-  #- "cs2-server/docker-compose.yml"
-  - "wud/docker-compose.yml" #3001
-  - "palworld/docker-compose.yaml" #8211
-  - "core-keeper/docker-compose.yml"
+  # Administration
+  - "administration/dozzle/docker-compose.yml" # 8080
+  - "administration/wud/docker-compose.yml" # 3001
+  #- "administration/wireguard-client/docker-compose.yml" # 8081
+  #- "administration/wireguard-server/docker-compose.yml"
+
+  # Game servers
+  - "game-servers/core-keeper/docker-compose.yml"
+  #- "game-servers/cs2-server/docker-compose.yml"
+  #- "game-servers/minecraft/docker-compose.yml"
+  - "game-servers/minecraft-2/docker-compose.yml"
+  - "game-servers/palworld/docker-compose.yaml" # 8211
+  - "game-servers/terraria/docker-compose.yml"
+
+  # Media
+  - "media/chibisafe/docker-compose.yml" # 8000
+  - "media/immich/docker-compose.yml" # 2283
+  - "media/metube/docker-compose.yml" # 8081
+
+  # Utilities
+  - "utilities/convertx/docker-compose.yml"
+  - "utilities/it-tools/docker-compose.yml" # 80
+  - "utilities/stirlingpdf/docker-compose.yml" # 8082
+
+  # Web
+  - "web/caddy/docker-compose.yml" # 80 & 443
+  - "web/hugodocs/docker-compose.yml"
+  - "web/launchpad/docker-compose.yml"
+  - path:
+      - "web/website/docker-compose.yml" # 3000
+      - "web/website.compose.override.yml"

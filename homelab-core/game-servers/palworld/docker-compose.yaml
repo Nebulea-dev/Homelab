@@ -1,6 +1,8 @@
 services:
    palworld:
       image: thijsvanloef/palworld-server-docker:latest
+      labels:
+        dev.dozzle.icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzE5M2M3MCIvPjxwYXRoIGZpbGw9IiM4ZGUzZmYiIGQ9Ik05IDE1IDUgOGM1IDAgOCAyIDExIDUgMy0zIDYtNSAxMS01bC00IDdhOCA4IDAgMSAxLTE0IDB6Ii8+PHBhdGggZD0iTTEzIDE5aC4xbTUuOSAwaC4xIiBzdHJva2U9IiMxOTNjNzAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBmaWxsPSIjZmZiMmM4IiBkPSJtMTQgMjMgMiAyIDItMnoiLz48L3N2Zz4=
       restart: unless-stopped
       container_name: palworld-server
       stop_grace_period: 30s # Set to however long you are willing to wait for the container to gracefully stop
